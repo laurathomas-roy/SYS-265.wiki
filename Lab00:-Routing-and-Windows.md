@@ -1,4 +1,4 @@
-# Lab00: Routing and Windows
+# Routing and Windows
 
 In this lab, we 
 
