@@ -2,7 +2,7 @@
 
 In this lab, we built a simple network that will serve as the foundation for future labs. This is comprised of a firewall (pfsense), workstation, AD (Server Core), and management for server core systems.
 
-**Here is my current set of VMs for this course, I will be working on all except nmon01 for this lab:**
+**Here is my current set of VMs for this course, I will be working on all except nmon01 and web01 for this lab:**
 
 <img width="366" height="196" alt="image" src="https://github.com/user-attachments/assets/b7a40869-e0c5-4acd-bcc7-9ce051927a3a" />
 
@@ -14,7 +14,8 @@ In this lab, we built a simple network that will serve as the foundation for fut
 * **
 
 # Important Commands
-* **
+* **Install-WindowsFeature AD-Domain-Services -IncludeManagementTools**: install AD on PowerShell
+* **Install-ADDSForest -DomainName laura.local**: create a forest on PowerShell
 
 # Lab Procedure
 
@@ -74,6 +75,8 @@ Now, PowerShell. I used the following commands to install Active Directory and c
 Now, I am able to see that I am the Domain Admin account of laura.local!
 
 ## MGMT-01
+
+Starting off with MGMT-01, I configure the network adapter with my LAN.
 
 **This concludes my work for this lab!**
 
