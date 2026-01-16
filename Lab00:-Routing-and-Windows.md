@@ -70,13 +70,58 @@ I also changed the PC name to ad01-laura and ensured Windows updates were manual
 Now, PowerShell. I used the following commands to install Active Directory and create a new Forest with a Domain Name of laura.local:
 
 > Install-WindowsFeature AD-Domain-Services -IncludeManagementTools
+
 > Install-ADDSForest -DomainName laura.local
 
 Now, I am able to see that I am the Domain Admin account of laura.local!
 
 ## MGMT-01
 
-Starting off with MGMT-01, I configure the network adapter with my LAN.
+Starting off with MGMT-01, I configure the network adapter with my LAN. I then run sconfig to make the following changes:
+
+    make updates manual
+    MGMT01 should have the IP address of 10.0.5.10
+    gateway of 10.0.5.2
+    DNS should be set to the IP of the new DNS server (10.0.5.5)
+    Hostname should be mgmt01-firstname
+    Join it to your domain
+
+Yayyyyyyy
+
+<img width="460" height="459" alt="image" src="https://github.com/user-attachments/assets/d3787652-0acc-4528-8119-dfb48e11a2ca" />
+
+
+After a restart and a login with **Administrator@LAURA**, I implemented the following features from the Add Roles and Features Wizard:
+
+<img width="395" height="282" alt="image" src="https://github.com/user-attachments/assets/347c5a2f-be8a-4879-9e47-b833e96dfa2b" />
+
+I then added ad01-laura to the list of managed servers by going to Manage > Add Servers. 
+
+<img width="775" height="379" alt="image" src="https://github.com/user-attachments/assets/224f9836-a944-4036-b4bb-3223abd369a2" />
+
+### Domain Users
+
+Navigating to Active Directory Users and Computers, I added two domain-named users and added the second to the Domain Admins group:
+    laura.thomas-roy (domain named user)
+    laura.thomas-roy-adm (domain named admin)
+
+<img width="470" height="57" alt="image" src="https://github.com/user-attachments/assets/f8f134e9-fe7d-4b40-8953-a2176cc5556c" />
+
+### DNS
+
+Moving to the DNS Manager, I created a Reverse Lookup Zone for the 10.0.5 network. In the Forward Lookup Zone, I created an A record and PTR record for fw01-laura. **It wouldn't let me make a PTR record so I will have to look into this more later**. I then manually added PTR records for ad01, mgmt01, and wks01! I followed the screenshot in the lab directions for this, not sure if I needed to create one for wks01.
+
+<img width="922" height="227" alt="image" src="https://github.com/user-attachments/assets/c9c66c1b-f951-4c91-afb8-d939a13224ac" />
+
+### Joining WKS01 to the domain
+
+To join WKS01 to the domain, I need to set the DNS to ad01-laura's IP address (10.0.5.5). Then I can join wks01 the same way I did for mgmt01. Woohoo!
+
+<img width="436" height="453" alt="image" src="https://github.com/user-attachments/assets/99d255a6-6279-4bb2-a966-66796e0085c2" />
+
+## Final Testing/Deliverables
+
+
 
 **This concludes my work for this lab!**
 
