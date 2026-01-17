@@ -1,3 +1,9 @@
+# Terms/things to learn more about
+
+* How exactly does the MGMT vm work? What is the importance of this vm compared to the previously used AD for Server Core?
+* I want to learn more about pfSense advanced configurations
+* What are the other folder on the DNS Manager (Trust Points and Conditional Forwarders)? What are these used for?
+
 # Routing and Windows
 
 In this lab, we built a simple network that will serve as the foundation for future labs. This is comprised of a firewall (pfsense), workstation, AD (Server Core), and management for server core systems.
@@ -5,13 +11,6 @@ In this lab, we built a simple network that will serve as the foundation for fut
 **Here is my current set of VMs for this course, I will be working on all except nmon01 and web01 for this lab:**
 
 <img width="366" height="196" alt="image" src="https://github.com/user-attachments/assets/b7a40869-e0c5-4acd-bcc7-9ce051927a3a" />
-
-.
-
-> definitions taken from the internet, not my words!!!!
-
-# Important Terms
-* **
 
 # Important Commands
 * **Install-WindowsFeature AD-Domain-Services -IncludeManagementTools**: install AD on PowerShell
