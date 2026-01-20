@@ -5,8 +5,7 @@ In this lab, we configured SNMP services on fw01, web01 and ad01. We also config
 **For this lab, we will be working on web01, fw01, ad01, and nmon01!**
 
 # Important Commands
-* **Install-WindowsFeature AD-Domain-Services -IncludeManagementTools**: install AD on PowerShell
-* **Install-ADDSForest -DomainName laura.local**: create a forest on PowerShell
+* ****
 
 # Lab Procedure
 
