@@ -25,4 +25,4 @@ Set IP to 10.0.5.11/24, add DNS IP, add the domain to the search suffix in the n
 **This concludes my work for this lab!**
 
 # Important Notes/Troubleshooting
-* 
+* I am stupid and didn't turn on my firewall while trying to ping out externally. Make sure to turn on your fw01!
