@@ -6,6 +6,8 @@ In this lab, we configured SNMP services on fw01, web01 and ad01. We also config
 
 > before starting, check that web01 is set up w/ 10.0.5.200/24; web01-laura; sudo user, etc. as well as this, check that AD is good and DNS names are resolving!
 
+<img width="614" height="349" alt="image" src="https://github.com/user-attachments/assets/c8329741-41fa-481a-9094-33dc80861126" />
+
 # Important Commands
 * ****
 
