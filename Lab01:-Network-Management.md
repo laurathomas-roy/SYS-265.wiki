@@ -108,6 +108,17 @@ On nmon01, I ran the system query against web01, which produced the results for 
 **This concludes my work for this lab!**
 
 # Further Research
+* I know we talked about it in class, but I was still a little confused on what exactly SNMP was. This lab definitely helped with understanding, but I still did some outside research. SNMP is responsible for easy device identification, monitoring network performance, tracking general changes, and doing this all real-time. I am conceptualizing it the same way a SIEM works, with agents installed on endpoints and then logs coming into one centralized location. Helpful for me!
+
+> https://www.auvik.com/franklyit/blog/network-basics-what-is-snmp/
+
+* We used tcpdump for showing activity within the community string, but I was interested into what else this command is used for. I found that it's a network packet analyzer that captures and inspects traffic. From my understanding, it's similar to a CLI-based Wireshark. It's super easy to use and there's a lot of customization with tags/options!
+
+> https://phoenixnap.com/kb/tcpdump
+
+* I know that community strings are read-only public by default, and I was interested to see if there were any vulnerabilities that could arise from this. There of course are, including this guy's Nessus scan from the article listed below. Nessus labeled some vulnerabilities as "SNMP Reflection DDoS attack" and general information retrieval about the remote host/configuration. Utilizing SNMP provides the challenge of having information public if the community string is known with a simple snmpwalk. To combat this, you should have a very strong and hard to guess community string. It's just like a password, the easier it is to find/guess, the easier it is for unauthorized users to access information!
+
+> https://medium.com/fmisec/securing-snmp-changing-default-community-strings-to-protect-your-network-9cae07377db3
 
 # Important Notes/Troubleshooting
 * I am stupid and didn't turn on my firewall while trying to ping out externally. Make sure to turn on your fw01!
