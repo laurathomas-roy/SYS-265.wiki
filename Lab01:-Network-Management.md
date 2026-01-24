@@ -97,19 +97,17 @@ I am able to see the SNMP system values on ad01 using the following command:
 <img width="1308" height="258" alt="image" src="https://github.com/user-attachments/assets/13ee3757-0303-41d9-a7cf-8d8fc6250437" />
 
 ### Capturing snmp packets nmon01->web01
-On web01, I ran tcpdump listening to my primary interface (port 161=tcp/udp), capturing 10 packets and dumping the packets in ASCII format:
+On web01, I ran tcpdump listening to my primary interface (port 161=tcp/udp), capturing 10 packets and dumping the packets in ASCII format.
 
 > i had to install tcpdump using dnf install
 
+On nmon01, I ran the system query against web01, which produced the results for the tcpdump session, showing the cleartext community string:
 
-
-
-
-
--------------------------------------------------------------------
-## Final Testing/Deliverables
+<img width="1288" height="474" alt="image" src="https://github.com/user-attachments/assets/d367bfba-8657-4f54-a957-c62dbca3cc18" />
 
 **This concludes my work for this lab!**
+
+# Further Research
 
 # Important Notes/Troubleshooting
 * I am stupid and didn't turn on my firewall while trying to ping out externally. Make sure to turn on your fw01!
