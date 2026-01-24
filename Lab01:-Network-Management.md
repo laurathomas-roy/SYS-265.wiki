@@ -59,9 +59,51 @@ I enabled/started/checked the status of snmpd service, and then allowed port 161
 <img width="769" height="357" alt="image" src="https://github.com/user-attachments/assets/3a2e21aa-e892-4259-b9b0-d76cc0c9ff45" />
 
 ### Install SNMP Service on AD01
+Going to the Add Roles and Features Wizard, I was able to install the SNMP service on AD01:
+
+<img width="735" height="390" alt="image" src="https://github.com/user-attachments/assets/df034168-bde2-4e3c-8a9f-1ad53e28a7ab" />
 
 
 ### Install SNMP Tools on MGMT01
+I did the same thing as AD01, got this prompt and added the features!
+
+<img width="765" height="382" alt="image" src="https://github.com/user-attachments/assets/d06fdb85-a615-4f77-8af1-ad21f21db38a" />
+
+### Enable Remote Management on AD01
+To allow remote management for AD01, I need to change the firewall rules. I invoked a remote PowerShell session with AD01 from MGMT01 and changed the firewall rules by enabling the "Remote Event Log Management" firewall group:
+
+<img width="1141" height="137" alt="image" src="https://github.com/user-attachments/assets/176ba142-1973-448c-b1f8-b0fe59e46623" />
+
+> to invoke a remote PowerShell session, right click AD01 on Server Manager > Windows Powershell!
+
+I can now access Remote Computer Management with no problem!
+
+<img width="511" height="240" alt="image" src="https://github.com/user-attachments/assets/b2e56f78-cd75-454d-b852-71734db6cea2" />
+
+### SNMP Service Security Properties on AD01
+
+I adjusted the SNMP service properties on AD01 to add the SYS265 community string and limit queries to those from nmon01 (restart the service after):
+
+<img width="941" height="701" alt="image" src="https://github.com/user-attachments/assets/9d4729a5-ad9d-41ab-a4e5-38b424df0b83" />
+
+### Query AD01 from NMON01
+
+From nmon01, I queried ad01 using the following command, finding 12003 lines from the SNMP query:
+
+<img width="774" height="110" alt="image" src="https://github.com/user-attachments/assets/31adab8a-e018-46a0-b07c-a5ccf09ccd78" />
+
+I am able to see the SNMP system values on ad01 using the following command:
+
+<img width="1308" height="258" alt="image" src="https://github.com/user-attachments/assets/13ee3757-0303-41d9-a7cf-8d8fc6250437" />
+
+### Capturing snmp packets nmon01->web01
+On web01, I ran tcpdump listening to my primary interface (port 161=tcp/udp), capturing 10 packets and dumping the packets in ASCII format:
+
+> i had to install tcpdump using dnf install
+
+
+
+
 
 
 -------------------------------------------------------------------
