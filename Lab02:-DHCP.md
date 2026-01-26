@@ -6,8 +6,10 @@ In this lab, we established DHCP services with the following requirements:
     GW: FW’s LAN
     Use your DNS 
 
-| WAN IP                          | 10.0.17.166/24 |
+
+| Name                            | IP             |
 |---------------------------------|----------------|
+| WAN IP                          | 10.0.17.166/24 |
 | LAN IP                          | 10.0.5.2/24    |
 | Upstream Gateway                | 10.0.17.2/24   |
 | wks01 IP                        | 10.0.5.100/24  |
