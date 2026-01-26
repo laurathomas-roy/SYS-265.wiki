@@ -90,7 +90,7 @@ After waiting a few minutes for it to update, I could now see that it was updati
 
 ## DHCP PowerShell Script
 
-We were tasked wiht writing a PowerShell script to provide the below relevant data elements:
+We were tasked with writing a PowerShell script to provide the below relevant data elements:
 
     Named Domain User
     IPv4 Address
@@ -98,8 +98,14 @@ We were tasked wiht writing a PowerShell script to provide the below relevant da
     Gateway's IP
     DNS's IP
 
+First, to use the Get-ADUser cmdlet for the named domain user, I needed to install the AD module for PowerShell using the command below: 
+
+    Import-Module ActiveDirectory
+
+
+
 **This concludes my work for this lab!**
 
 
 # Important Notes/Troubleshooting
-* 
+* For my script, I wanted to use "Get-ADUser" to retrieve the named domain user. However, it was not imported as the ActiveDirectory module was not. To mitigate this, I did some research on how to import this module and was then able to use the cmdlet!
