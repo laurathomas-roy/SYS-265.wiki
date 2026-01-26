@@ -20,6 +20,8 @@ In this lab, we established DHCP services with the following requirements:
 | nmon01 IP                       | 10.0.5.11/24   |
 | Default Gateway (wks, ad, mgmt) | 10.0.5.2/24    |
 
+## Add DHCP Server to AD01
+
 For this lab, I decided to configure DHCP services via Windows on my mgmt01's Server Manager. I started by navigating to Add Roles and Features under ad01. 
 
 **For Server Roles**: Select DHCP Server
@@ -34,8 +36,67 @@ Install the roles and features on ad01, and then click "Complete DHCP configurat
 
 <img width="602" height="182" alt="image" src="https://github.com/user-attachments/assets/9b0c1fdd-bb40-463f-985a-c7f68e9fc8ea" />
 
+## Install DHCP Features on AD01.
 
+First, invoke a remote PowerShell session from mgmt01 into ad01:
 
+    Enter-PSSession ad01-laura
+
+Then, install the DHCP tools. This will install the DHCP server role onto the server:
+
+    Install-WindowsFeature DHCP -IncludeManagementTools
+
+After this step, I need to authorize the DHCP server in AD. To check if the DHCP server in authorized in AD, I ran the following command:
+
+    Get-DhcpServerInDC
+
+I am able to see that it is authorized in my AD.
+
+<img width="831" height="122" alt="image" src="https://github.com/user-attachments/assets/d0e3feec-9b07-4415-ba47-9ec03474f4fc" />
+
+## Configure IPv4 DHCP Scope
+
+Now that my DHCP server is authorized, I can make a new DHCP scope. For this lab, our scope is .150-.175. This step can be done either via GUI or PowerShell, I chose GUI because this allowed me to set the default gateway, whereas the default PowerShell command did not.
+
+Navigating to Tools > DHCP on Server Manager, and click into ad01 > IPv4 until a new scope can be added. Click More Actions and add a new scope.
+
+In the Scope Wizard, set the following configuration:
+
+    Name: Laura's Network Scope
+    Start IP address: 10.0.5.150
+    End IP address: 10.0.5.175
+    Length: 24
+    Subnet Mask: 255.255.255.0
+
+<img width="602" height="395" alt="image" src="https://github.com/user-attachments/assets/bd0d3eac-6723-44ef-b941-099a665cf4e7" />
+
+No exclusions, leave default duration. For options, list **10.0.5.2** as the Default Gateway. Next, ensure that DNS is set to 10.0.5.5 and resolves. No need for a WINS Server. Lastly, activate the scope and finish!
+
+To check that the scope is active, I can resume my remote PowerShell session and run the following command:
+
+    Get-DhcpServerv4Scope -ComputerName "ad01-laura"
+
+<img width="1156" height="128" alt="image" src="https://github.com/user-attachments/assets/61417524-211f-429a-ab4a-da04e75a366f" />
+
+## Configure wks01
+
+Logging onto wks01 as the domain admin, I opened the Ethernet0 properties (IPv4) and made it so the IP address is obtained automatically:
+
+<img width="529" height="346" alt="image" src="https://github.com/user-attachments/assets/ad6c3b11-9ce9-449c-ab4c-df3c2e6c8aac" />
+
+After waiting a few minutes for it to update, I could now see that it was updating automatically using my DHCP scope!
+
+<img width="975" height="781" alt="image" src="https://github.com/user-attachments/assets/d97f2301-d61c-4a3d-ab02-e30849d873f3" />
+
+## DHCP PowerShell Script
+
+We were tasked wiht writing a PowerShell script to provide the below relevant data elements:
+
+    Named Domain User
+    IPv4 Address
+    DHCP Server's IP
+    Gateway's IP
+    DNS's IP
 
 **This concludes my work for this lab!**
 
