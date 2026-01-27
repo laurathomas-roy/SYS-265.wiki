@@ -114,3 +114,4 @@ Below is the script I wrote with the help of Stack Overflow, Stack Exchange, and
 
 # Important Notes/Troubleshooting
 * For my script, I wanted to use "Get-ADUser" to retrieve the named domain user. However, it was not imported as the ActiveDirectory module was not. To mitigate this, I did some research on how to import this module and was then able to use the cmdlet!
+* One challenge I ran into when writing my script was trying to find the proper cmdlets to use. To combat this, I cross-referenced a few different resources (Stack Overflow, Microsoft Learn, etc.) and found the solution which made the most sense for me!
