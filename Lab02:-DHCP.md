@@ -102,10 +102,15 @@ First, to use the Get-ADUser cmdlet for the named domain user, I needed to insta
 
     Import-Module ActiveDirectory
 
+> I also found that if there were cmdlets I wanted to use that were not imported, I could just click "Show Details" and it would automatically import them for me!
 
+Below is the script I wrote with the help of Stack Overflow, Stack Exchange, and Microsoft Learn:
+
+<img width="1018" height="795" alt="image" src="https://github.com/user-attachments/assets/50b4348d-92e6-4040-a858-b80fbfb1be88" />
+
+<img width="871" height="267" alt="image" src="https://github.com/user-attachments/assets/eb6d92a7-5dd2-42df-82d0-d50015a965c6" />
 
 **This concludes my work for this lab!**
-
 
 # Important Notes/Troubleshooting
 * For my script, I wanted to use "Get-ADUser" to retrieve the named domain user. However, it was not imported as the ActiveDirectory module was not. To mitigate this, I did some research on how to import this module and was then able to use the cmdlet!
