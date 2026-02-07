@@ -11,7 +11,7 @@ Welcome to the SYS-265 wiki!
 * [[Lab01: Network Management]]
 * [[Lab02: DHCP]]
 ### PROJECTS
-* [[Network Management: Project]]
+* [Network Management: Project](https://docs.google.com/document/d/1yPrFF3XclwBUk2kuQC3atS8hjM3MGXT3-PPAJ5rVGKw/edit?usp=sharing)
 
 ## Module 02: Network Management
 ### LABS
