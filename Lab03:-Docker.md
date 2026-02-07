@@ -1,0 +1,52 @@
+# Docker
+
+In this lab, we 
+
+> before starting, make sure docker01 is on the LAN bridge!
+
+## IP Addresses
+
+| Name                            | IP             |
+|---------------------------------|----------------|
+| WAN IP                          | 10.0.17.166/24 |
+| LAN IP                          | 10.0.5.2/24    |
+| Upstream Gateway                | 10.0.17.2/24   |
+| wks01 IP                        | 10.0.5.100/24  |
+| ad01 IP                         | 10.0.5.5/24    |
+| mgmt01 IP                       | 10.0.5.10/24   |
+| web01 IP                        | 10.0.5.200/24  |
+| nmon01 IP                       | 10.0.5.11/24   |
+| docker01 IP                     | 10.0.5.12/24   |
+| Default Gateway (wks, ad, mgmt) | 10.0.5.2/24    |
+
+# Important Commands
+* ****
+
+# Lab Procedure
+I started by logging in and configuring changing passwords, adding sudo account, and changing hostname. Then, I configured netplan accordingly (**/etc/netplan/50-cloud-init.yaml**):
+
+<img width="828" height="431" alt="image" src="https://github.com/user-attachments/assets/bf939e0a-d3cd-45ac-8a32-bc022ad7dc85" />
+
+I ran `sudo netplan apply` to apply the changes. Going to **/etc/cloud/cloud.cfg.d/99-disable-network-config.cfg**, I added the line `network: {config: disabled}` to save my changes following reboot (and another netplan apply to be safe).
+
+> for hostname, I went into /etc/hosts and added my hostname (I also changed it w/ hostnamectl):
+
+<img width="636" height="200" alt="image" src="https://github.com/user-attachments/assets/2292608e-da6a-4bba-b76f-2a1546a3fc8b" />
+
+### Disabling root SSH
+I navigated to **/etc/ssh/sshd_config** and changed the following line:
+
+<img width="210" height="113" alt="image" src="https://github.com/user-attachments/assets/b2005fa2-f08f-4d92-bc4d-01aec59be801" />
+
+### Joining to domain
+`sudo apt-get update`
+
+<img width="1227" height="81" alt="image" src="https://github.com/user-attachments/assets/bd8b9784-b45c-4744-8e51-4bc97faa7a75" />
+
+`sudo realm join laura.local`<br>
+`realm list` (checking)
+
+**This concludes my work for this lab!**
+
+# Important Notes/Troubleshooting
+* 
