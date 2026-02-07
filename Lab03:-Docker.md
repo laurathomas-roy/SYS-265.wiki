@@ -25,7 +25,7 @@ In this lab, we
 # Lab Procedure
 I started by logging in and configuring changing passwords, adding sudo account, and changing hostname. Then, I configured netplan accordingly (**/etc/netplan/50-cloud-init.yaml**):
 
-<img width="828" height="431" alt="image" src="https://github.com/user-attachments/assets/bf939e0a-d3cd-45ac-8a32-bc022ad7dc85" />
+<img width="628" height="328" alt="image" src="https://github.com/user-attachments/assets/f6d3d46f-fd1a-4cef-8a75-ffc802f43258" />
 
 I ran `sudo netplan apply` to apply the changes. Going to **/etc/cloud/cloud.cfg.d/99-disable-network-config.cfg**, I added the line `network: {config: disabled}` to save my changes following reboot (and another netplan apply to be safe).
 
@@ -43,6 +43,7 @@ I navigated to **/etc/ssh/sshd_config** and changed the following line:
 
 <img width="1227" height="81" alt="image" src="https://github.com/user-attachments/assets/bd8b9784-b45c-4744-8e51-4bc97faa7a75" />
 
+`sudo realm discover laura.local`<br>
 `sudo realm join laura.local`<br>
 `realm list` (checking)
 
