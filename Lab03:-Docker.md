@@ -39,6 +39,8 @@ I navigated to **/etc/ssh/sshd_config** and changed the following line:
 <img width="210" height="113" alt="image" src="https://github.com/user-attachments/assets/b2005fa2-f08f-4d92-bc4d-01aec59be801" />
 
 ### Joining to domain
+> I used my 255 notes for help with this step!
+
 `sudo apt-get update`
 
 <img width="1227" height="81" alt="image" src="https://github.com/user-attachments/assets/bd8b9784-b45c-4744-8e51-4bc97faa7a75" />
@@ -47,7 +49,13 @@ I navigated to **/etc/ssh/sshd_config** and changed the following line:
 `sudo realm join laura.local`<br>
 `realm list` (checking)
 
+On mgmt01:
+
+<img width="896" height="822" alt="image" src="https://github.com/user-attachments/assets/4cf972d7-eef7-44ac-a347-f17acd448e2f" />
+
+
 **This concludes my work for this lab!**
 
 # Important Notes/Troubleshooting
+* I'm so annoyed and set my nameserver as 10.0.5.5 in my netplan as I was configuring it because I was following my SEC-350 notes... took me so long to figure out why my realm wasn't joining. UGH
 * 
