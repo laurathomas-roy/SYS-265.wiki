@@ -95,6 +95,42 @@ To check that it is installed with the daemon started/enabled, I ran a systemctl
 `sudo systemctl status docker`
 
 ## Execute Docker Command Without Sudo
+> by default, the `docker` command can only be run the root user or by a user in the **docker** group, which is automatically created during Docker’s installation process!
+
+To avoid having to type sudo whenever the docker command is run, I added my username to the **docker** group:
+
+`sudo usermod -aG docker laura`
+
+I logged out and back in for the changes to take effect. Running groups, I am able to see that I am added to the **docker** group:
+
+<img width="247" height="56" alt="image" src="https://github.com/user-attachments/assets/1c1c31ee-dc62-46bc-b73d-e400acdc6d39" />
+
+## Using the Docker Command
+> using the `docker` command consists of passing it a chain of options and commands followed by arguments. The syntax takes this form:
+
+`docker [option] [command] [arguments]`
+
+To view all subcommands:
+
+`docker`
+
+## Install Docker-Compose
+For this step, I followed the instructions from [Digital Ocean](https://www.digitalocean.com/community/tutorials/how-to-install-and-use-docker-compose-on-ubuntu-20-04) again. First, I downloaded the release and saved the executable to **/usr/local/bin/docker-compose**:
+
+`sudo curl -L "https://github.com/docker/compose/releases/download/1.29.2/docker-compose-$(uname -s)-$(uname -m)" -o /usr/local/bin/docker-compose`
+
+Next, I set the executable permissions for the **docker-compose** command:
+
+`sudo chmod +x /usr/local/bin/docker-compose`
+
+I verified the installation:
+
+`docker-compose --version`
+
+Everything looked good!
+
+<img width="394" height="87" alt="image" src="https://github.com/user-attachments/assets/fa26205a-11fa-4082-a04f-01ef64207b5c" />
+
 
 
 **This concludes my work for this lab!**
