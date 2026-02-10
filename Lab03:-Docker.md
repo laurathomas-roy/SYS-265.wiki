@@ -131,6 +131,16 @@ Everything looked good!
 
 <img width="394" height="87" alt="image" src="https://github.com/user-attachments/assets/fa26205a-11fa-4082-a04f-01ef64207b5c" />
 
+## Hello SYS-265!
+I ran a command that pulled an Arch Linux-based docker image, invoked it in a container, and ran /bin/echo "HELLO SYS-265 SNOWY DAYS," which then deleted the container:
+
+<img width="1005" height="292" alt="image" src="https://github.com/user-attachments/assets/08648ef3-3512-4672-8d16-0bbb37ec94d7" />
+
+To view the downloaded images on docker01, I can run `docker images`:
+
+<img width="770" height="204" alt="image" src="https://github.com/user-attachments/assets/64af1100-a63b-478d-88ea-7b14e2ebdf1f" />
+
+## Docker Arch Linux Container
 
 
 **This concludes my work for this lab!**
