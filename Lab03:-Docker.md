@@ -141,10 +141,61 @@ To view the downloaded images on docker01, I can run `docker images`:
 <img width="770" height="204" alt="image" src="https://github.com/user-attachments/assets/64af1100-a63b-478d-88ea-7b14e2ebdf1f" />
 
 ## Docker Arch Linux Container
+The following commands:
 
+    Print out the current version of Ubuntu on docker01
+    Print out the current version of docker01's linux kernel
+    Invoke a container of the stored Ubuntu image as well as an interactive bash command prompt
+    Print out the kernel being used by the Ubuntu container
+
+<img width="1311" height="490" alt="image" src="https://github.com/user-attachments/assets/94586fbb-bf11-4db5-a744-e0103833a670" />
+
+## Docker Web Application
+The command below pulls down the image, app, and dependencies associated with a simple python web application:
+
+<img width="864" height="402" alt="image" src="https://github.com/user-attachments/assets/33dfa199-7ef4-496e-82a8-e023b780836e" />
+
+> The docker run command is utilized to run a process in a new container. The -d tag, detach, runs the container in the background and prints the container ID. The -P tag, publish-all, publishes all of the exposed ports to random ports on the host interfaces!
+
+## Docker Networking
+Running `docker ps`, I am able to see a data element, which we are calling PortX. Docker has configured packet forwarding onto my base OS. The traffic destined to host PortX/tcp is sent to the containerized application listening on 80/tcp. To allow this, I need to allow the PortX through my firewalld. 
+
+<img width="1329" height="204" alt="image" src="https://github.com/user-attachments/assets/bae2e529-1650-459c-8e95-21e23907d4d8" />
+
+On docker:
+
+`sudo ufw enable`<br>
+`sudo ufw allow 32768/tcp`
+
+Yay I can connect on mgmt01!
+
+<img width="640" height="374" alt="image" src="https://github.com/user-attachments/assets/97acd46d-6cfd-41e7-861f-e3da4287cc1a" />
+
+After testing, I stopped the testapp:
+
+`docker stop hardcore_kalam`
+
+<img width="1298" height="217" alt="image" src="https://github.com/user-attachments/assets/805d83f8-2424-42e1-b0e5-35de4a8228ab" />
+
+## Dockerized Wordpress
+We lastly used a docker compose file (docker-compose.yml) to identify the attributes of a wordpress installation to include the OS, software, and data dependencies. To do this, I used docker-compose to bring up the container.
+
+TO create a new wordpress image, I used [this Github guide](https://github.com/docker/awesome-compose/tree/master/wordpress-mysql):
+
+I first made a new directory for the image, `wordpress-laura`. Withing the directory, I made `compose.yaml` with the following config:
+
+<img width="821" height="722" alt="image" src="https://github.com/user-attachments/assets/a61a4b80-d1a8-4f33-be67-409b98705a86" />
+
+Running `docker compose up -d`, I am able to deploy!
+
+<img width="1109" height="579" alt="image" src="https://github.com/user-attachments/assets/dda1bd69-162f-46e5-915d-70fceff52f42" />
+
+I can easily configure my wordpress site from here!
+
+<img width="1349" height="810" alt="image" src="https://github.com/user-attachments/assets/3c17bf6b-d5c2-4e9c-96bc-d071913df0da" />
 
 **This concludes my work for this lab!**
 
 # Important Notes/Troubleshooting
 * I'm so annoyed and set my nameserver as 10.0.5.5 in my netplan as I was configuring it because I was following my SEC-350 notes... took me so long to figure out why my realm wasn't joining. UGH
-* 
+* The rest of this lab was honestly super easy! Docker is kind of awesome
