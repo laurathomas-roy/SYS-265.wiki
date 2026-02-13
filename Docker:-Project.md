@@ -4,6 +4,8 @@
 # Important Commands
 * ****
 
+# Resources Used
+
 # Lab Procedure
 
 
