@@ -78,3 +78,4 @@ After verifying my account and logging in, I can begin streaming some shows! (I 
 
 # Important Notes/Troubleshooting
 * One of the only problems I ran into during this was misconfigurations of my docker-compose file. I did a lot of researching and referenced the Docker Hub and Docker Documentation for how to properly format my file. Other than that, this was pretty straightforward and boiled down to making sure port forwarding and network configurations were done properly.
+* One thing that I did not do for this project that I would like to do in the future is secure my site with a self-signed cert. There are ways to do this within Nginx Proxy Manager, but it needed to not be a local domain, like the one I have. I will definitely try to configure it if I have time!
