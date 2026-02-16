@@ -77,4 +77,4 @@ After verifying my account and logging in, I can begin streaming some shows! (I 
 **This concludes my work for this lab!**
 
 # Important Notes/Troubleshooting
-* 
+* One of the only problems I ran into during this was misconfigurations of my docker-compose file. I did a lot of researching and referenced the Docker Hub and Docker Documentation for how to properly format my file. Other than that, this was pretty straightforward and boiled down to making sure port forwarding and network configurations were done properly.
