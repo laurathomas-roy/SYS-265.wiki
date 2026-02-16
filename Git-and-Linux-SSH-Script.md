@@ -39,6 +39,7 @@ In this lab, we
 
 <img width="774" height="434" alt="image" src="https://github.com/user-attachments/assets/ec18fd33-c494-4c6c-8fde-66e8b9fad873" />
 
+Github Settings -> Developer Settings -> Tokens
 
 **This concludes my work for this lab!**
 
