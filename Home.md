@@ -16,5 +16,6 @@ Welcome to the SYS-265 wiki!
 ## Module 02: Network Management
 ### LABS
 * [[Lab03: Docker]]
+* [[Git and Linux SSH Script]]
 ### PROJECTS
 * [[Docker: Project]]
