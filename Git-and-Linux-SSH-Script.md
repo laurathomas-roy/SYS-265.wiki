@@ -1,6 +1,6 @@
 # Git and Linux SSH Script
 
-In this lab, we 
+In this lab, we configured git onto docker01, mgmt01, and web01. We organized our directories to best suit our uses for this class, as well as wrote a script to make a user with passwordless ssh!
 
 ## IP Addresses
 
