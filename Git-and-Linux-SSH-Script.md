@@ -84,7 +84,30 @@ The repo on docker01 is now out of sync with the online version due to mgmt01. T
 ### Git on web01
 Time to install git on web01 and organize the local repo!
 
+`sudo dnf install git`<br>
+`git clone https://github.com/laurathomas-roy/SYS-265'<br>
+(in SYS-265) `mkdir -p linux/{public-keys,rocky}`<br>
+`sudo vi linux/rocky/secure-ssh.sh` (add in comments for now)<br>
+`sudo chmod +x linux/rocky/secure-ssh.sh`<br>
+`git add .`<br>
+`sudo git config user.email <email>`<br>
+`sudo git config user.name laurathomas-roy`<br>
+`git commit -m "secure ssh"`<br>
+`git push` (user=user.name and pw=created key)
 
+<img width="603" height="304" alt="image" src="https://github.com/user-attachments/assets/4fa7ca25-a8df-4aa9-9e73-c8aca4c690b8" />
+
+### RSA Keypair
+On web01, we created an RSA keypair with no passphrase required. I copied the PUBLIC key to the local repo:
+
+`ssh-keygen -t rsa -C "sys265"` (no pw)<br>
+(in public-keys directory) `cp ~/.ssh/id_rsa.pub .`<br>
+`git add ./commit/push`
+
+<img width="658" height="249" alt="image" src="https://github.com/user-attachments/assets/d4d884af-b4c4-489f-bbab-8be7b4d5fb7b" />
+
+### Hardening Script
+Going back to docker01, I pulled my repo.
 
 **This concludes my work for this lab!**
 
