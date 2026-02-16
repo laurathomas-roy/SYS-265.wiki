@@ -107,7 +107,30 @@ On web01, we created an RSA keypair with no passphrase required. I copied the PU
 <img width="658" height="249" alt="image" src="https://github.com/user-attachments/assets/d4d884af-b4c4-489f-bbab-8be7b4d5fb7b" />
 
 ### Hardening Script
-Going back to docker01, I pulled my repo.
+Going back to docker01, I pulled my repo using git pull. We are first going to manually create a new user:
+
+`sudo useradd -m -d /home/sys265 -s /bin/bash sys265`<br>
+`sudo mkdir /home/sys265/.ssh`<br>
+`sudo cp SYS-265/linux/public-keys/id_rsa.pub /home/sys265/.ssh/authorized_keys'<br>
+`sudo chmod 700 /home/sys265/.ssh`<br>
+`sudo chmod 600 /home/sys265/.ssh/authorized_keys`<br>
+`sudo chown -R sys265:sys265 /home/sys265/.ssh`
+
+Going from web01 -> docker01 via ssh, I was able to test login:
+
+<img width="896" height="852" alt="image" src="https://github.com/user-attachments/assets/c17e1ad7-b524-45b0-8e1d-fe4fc5fbbcfc" />
+
+Now, I am going to implement this into my secure-ssh.sh script, as well as disable root login! 
+
+Sources used:<br>
+https://gist.github.com/nihilok/47dad2f364ca4cba8b456fd209dcfede<br>
+https://www.baeldung.com/linux/use-command-line-arguments-in-bash-script
+
+<img width="632" height="500" alt="image" src="https://github.com/user-attachments/assets/c97e1248-d442-4505-9b47-d86fa967f8b6" />
+
+<img width="1226" height="586" alt="image" src="https://github.com/user-attachments/assets/c14e5984-663d-48e9-aa6e-f00e876cebab" />
+
+Last step is to add/commit/push my script to Github!
 
 **This concludes my work for this lab!**
 
