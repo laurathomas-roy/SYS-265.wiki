@@ -21,6 +21,7 @@ In this lab, we
 * ****
 
 # Lab Procedure
+## GIT
 ### Install git on docker01
 `sudo apt install git` (I already had git installed)
 
@@ -46,6 +47,40 @@ Github Settings -> Developer Settings -> Tokens -> Generate new token (classic)
     Exp: 90 days
     Permissions: Administration (read and write)
 
+### Git Clone x2
+Once I have pushed, I can recover locally deleted files using Git checkout. I deleted the README.md file from my local repo on docker01:
+
+<img width="669" height="520" alt="image" src="https://github.com/user-attachments/assets/60b90a01-9346-4052-aa51-0f494cf8c613" />
+
+### Git on Windows
+On mgmt01, I installed the 64-bit version of Git:
+
+<img width="519" height="369" alt="image" src="https://github.com/user-attachments/assets/8d52cdbc-fd45-40c4-90ec-3bd9a423b5c6" />
+
+### Clone repo onto mgmt01
+From git bash, `git clone https://github.com/laurathomas-roy/SYS-265`
+
+<img width="502" height="231" alt="image" src="https://github.com/user-attachments/assets/080f5fce-8014-4583-96d2-666567a6bcc1" />
+
+### Modify repo
+I created a mgmt01 directory with a random README.md, adding, committing, and pushing:
+
+`mkdir /SYS-265/mgmt01`<br>
+
+> I had to authenticate via browser, much easier than token setup!
+
+<img width="1201" height="394" alt="image" src="https://github.com/user-attachments/assets/9b5d467b-e4c9-4a6b-b3bd-1a8e72bc6ed3" />
+
+To actually write our hostname to the readme file, I have to write, "echo \`hostname\` > README.md". Fixed!
+
+<img width="696" height="390" alt="image" src="https://github.com/user-attachments/assets/e5fe384b-b34d-41a7-91e2-1899aecb97bc" />
+
+### Git Pull
+The repo on docker01 is now out of sync with the online version due to mgmt01. To change this, I `git pull`!
+
+<img width="561" height="340" alt="image" src="https://github.com/user-attachments/assets/0f1a0683-d7bb-4e23-8307-52adff78d0a8" />
+
+## Hardening SSH
 
 
 **This concludes my work for this lab!**
