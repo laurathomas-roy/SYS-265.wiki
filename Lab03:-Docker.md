@@ -1,6 +1,6 @@
 # Docker
 
-In this lab, we configured Docker on our docker01 VM and tried out utilizing Docker images!1. 
+In this lab, we configured Docker on our docker01 VM and tried out utilizing Docker images!
 
 > before starting, make sure docker01 is on the LAN bridge!
 
