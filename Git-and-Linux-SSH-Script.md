@@ -81,6 +81,9 @@ The repo on docker01 is now out of sync with the online version due to mgmt01. T
 <img width="561" height="340" alt="image" src="https://github.com/user-attachments/assets/0f1a0683-d7bb-4e23-8307-52adff78d0a8" />
 
 ## Hardening SSH
+### Git on web01
+Time to install git on web01 and organize the local repo!
+
 
 
 **This concludes my work for this lab!**
