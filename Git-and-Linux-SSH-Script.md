@@ -135,4 +135,4 @@ Last step is to add/commit/push my script to Github!
 **This concludes my work for this lab!**
 
 # Important Notes/Troubleshooting
-* 
+* I did not run into any major issues in this lab! One thing I had a little bit of trouble with was figuring out how to use the token creation in Github to be able to push changes, but this wasn't too bad! It was very good to have a refresher on git and utilization/collaboration with VMs and the GUI.
