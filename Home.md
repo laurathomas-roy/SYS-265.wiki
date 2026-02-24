@@ -21,4 +21,8 @@ Welcome to the SYS-265 wiki!
 
 ## Module 04: Git Deep Dive and Securing SSH
 ### LABS
-* [[Git and Linux SSH Script]]
+* [[Lab04: Git and Linux SSH Script]]
+
+## Module 05: Automation
+### LABS
+* [[Lab05: Automation with Ansible]]
