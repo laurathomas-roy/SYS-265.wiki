@@ -26,16 +26,40 @@ In this lab, we
 ### My Proxmox Environment
 As mentioned, nmon, web, and docker are going away. We are keeping ad, wks, fw, and mgmt and introducing controller, ansible1, and ansible2.
 
-### Networking
-I configured networking for my three new VMs with the IP configurations in the table above. 
+## Networking
+First, I ensured the correct network adapters were being utilized in Proxmox!
+
+I configured networking for my three new VMs with the IP configurations in the table above. I also changed the hostnames during this configuration.
 
 -----------PIC------------------
 
-### Linux Accounts
+## Linux Accounts
 On controller, I created a named sudo user (laura) and another sudo user named 'deployer'.
 
-
 On ansible1 and ansible2, I just created a sudo user named 'deployer', using the same passwords across all.
+
+## DNS
+Lastly for setup, I configured A and PTR records for the boxes via mgmt01.
+
+--------------PIC-----------------------
+
+I am now able to demonstrate connectivity with SSH, DNS lookup, and pinging.
+
+
+---------------PIC----------------------
+
+I can also switch from my named sudo user to the deployer user within my SSH session!
+
+--------------------------PIC-----------
+
+## Installing Ansible
+To install ansible on controller, I ran the following command:
+
+`sudo apt install ansible sshpass python3-paramiko`
+
+Below shows the ansible version, indicating a successful installation!
+
+---------PIC---------------------------
 
 
 
