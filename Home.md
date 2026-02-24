@@ -13,9 +13,12 @@ Welcome to the SYS-265 wiki!
 ### PROJECTS
 * [Network Management: Project](https://docs.google.com/document/d/1yPrFF3XclwBUk2kuQC3atS8hjM3MGXT3-PPAJ5rVGKw/edit?usp=sharing) (external link)
 
-## Module 02: Network Management
+## Module 03: Linux Containers
 ### LABS
 * [[Lab03: Docker]]
-* [[Git and Linux SSH Script]]
 ### PROJECTS
 * [[Docker: Project]]
+
+## Module 04: Git Deep Dive and Securing SSH
+### LABS
+* [[Git and Linux SSH Script]]
