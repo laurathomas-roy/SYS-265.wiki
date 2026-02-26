@@ -79,29 +79,37 @@ I configured networking for my three new VMs with the IP configurations in the t
 
 <img width="337" height="176" alt="image" src="https://github.com/user-attachments/assets/7fee9ea4-ee6a-4ab8-aedf-21d7b81ea7a2" />
 
+### Users
 
+`sudo passwd deployer && sudo usermod -aG wheel deployer`<br>
+`sudo passwd champuser`
 
+> make sure the deployer passwords are all the same!!
 
------------PIC------------------
+### /etc/ssh/sshd_config
 
-## Linux Accounts
-On controller, I created a named sudo user (laura) and another sudo user named 'deployer'.
+<img width="148" height="82" alt="image" src="https://github.com/user-attachments/assets/c60f25c1-d90d-42cd-8e5e-8273e9bf4b0b" />
 
-On ansible1 and ansible2, I just created a sudo user named 'deployer', using the same passwords across all.
+### Joining to domain
+
+`sudo dnf update`<br>
+`sudo dnf install realmd samba samba-common oddjob oddjob-mkhomedir sssd sssd-tools adcli`<br>
+`sudo realm discover laura.local`<br>
+`sudo realm join laura.local`<br>
+`realm list`
 
 ## DNS
 Lastly for setup, I configured A and PTR records for the boxes via mgmt01.
 
---------------PIC-----------------------
+<img width="388" height="60" alt="image" src="https://github.com/user-attachments/assets/3bd6ca5f-5826-4adf-9a52-c6847703a3a1" />
 
 I am now able to demonstrate connectivity with SSH, DNS lookup, and pinging.
 
-
----------------PIC----------------------
+<img width="665" height="532" alt="image" src="https://github.com/user-attachments/assets/6a1bb8b6-da8a-4092-86ac-8742e30a59fe" />
 
 I can also switch from my named sudo user to the deployer user within my SSH session!
 
---------------------------PIC-----------
+<img width="568" height="153" alt="image" src="https://github.com/user-attachments/assets/6ceb2e6d-6d25-474b-848a-5408b84bb535" />
 
 ## Installing Ansible
 To install ansible on controller, I ran the following command:
