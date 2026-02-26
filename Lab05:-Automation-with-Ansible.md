@@ -11,9 +11,9 @@ In this lab, we
 | Upstream Gateway                | 10.0.17.2/24   |
 | ad01 IP                         | 10.0.5.5/24    |
 | mgmt01 IP                       | 10.0.5.10/24   |
-| ansible2 IP                     | 10.0.5.92/24   |
-| ansible1 IP                     | 10.0.5.91/24   |
 | controller01 IP                 | 10.0.5.90/24   |
+| ansible1 IP                     | 10.0.5.91/24   |
+| ansible2 IP                     | 10.0.5.92/24   |
 | wks01 IP                        | 10.0.5.100/24  |
 | Default Gateway (wks, ad, mgmt) | 10.0.5.2/24    |
 
@@ -30,6 +30,49 @@ As mentioned, nmon, web, and docker are going away. We are keeping ad, wks, fw, 
 First, I ensured the correct network adapters were being utilized in Proxmox!
 
 I configured networking for my three new VMs with the IP configurations in the table above. I also changed the hostnames during this configuration.
+
+## controller-laura:
+
+### /etc/netplan/50-cloud-init.yaml
+
+<img width="627" height="327" alt="image" src="https://github.com/user-attachments/assets/075ef07d-86da-40de-a801-caf51cf7b0b4" />
+
+> sudo netplan apply
+
+### /etc/cloud/cloud.cfg.d/99-disable-network-config.cfg 
+
+`network: {config: disabled}`
+
+### /etc/hosts
+
+<img width="467" height="158" alt="image" src="https://github.com/user-attachments/assets/280571c0-2fd6-4e74-9839-778c7fc9e729" />
+
+### Hostname
+
+`sudo hostnamectl set-hostname controller-laura`
+
+### Users
+
+`sudo useradd -m laura && sudo passwd laura && sudo usermod -aG sudo laura`<br>
+`sudo useradd -m deployer && sudo passwd deployer && sudo usermod -aG sudo deployer`<br>
+`sudo passwd champuser`
+
+### /etc/ssh/sshd_config
+
+<img width="156" height="84" alt="image" src="https://github.com/user-attachments/assets/1c693284-8070-44bf-aeb9-7538639f2b29" />
+
+### Joining to domain
+
+`sudo apt-get update`<br>
+`sudo apt install realmd samba samba-common oddjob oddjob-mkhomedir sssd sssd-tools adcli`<br>
+`sudo realm discover laura.local`<br>
+`sudo realm join laura.local`<br>
+`realm list`
+
+<img width="322" height="256" alt="image" src="https://github.com/user-attachments/assets/41a271bd-d628-4fcd-b963-18cab681f35b" />
+
+
+
 
 -----------PIC------------------
 
