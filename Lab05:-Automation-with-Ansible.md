@@ -111,6 +111,8 @@ I can also switch from my named sudo user to the deployer user within my SSH ses
 
 <img width="568" height="153" alt="image" src="https://github.com/user-attachments/assets/6ceb2e6d-6d25-474b-848a-5408b84bb535" />
 
+--------
+
 ## Installing Ansible
 To install ansible on controller, I ran the following command:
 
@@ -118,15 +120,21 @@ To install ansible on controller, I ran the following command:
 
 Below shows the ansible version, indicating a successful installation!
 
----------PIC---------------------------
+<img width="857" height="220" alt="image" src="https://github.com/user-attachments/assets/6f25054f-093b-40e5-9989-975c2ac33214" />
 
 Next, I created a /etc/sudoers.d/sys265 on all of my Linux systems (ansible1, ansible2, controller):
 
---------------PIC--------------------
+<img width="376" height="77" alt="image" src="https://github.com/user-attachments/assets/87e2b15b-b285-429e-96b7-8634ac8a1531" />
 
 > this line allows the deployer sudo user to elevate without using a password!
 
 As the deployer on controller, I created an RSA keypair WITH a passphrase protected private key.
+
+* Generate the key:
+
+`ssh-keygen`
+
+* 
 
 -----------PIC----------------------
 
