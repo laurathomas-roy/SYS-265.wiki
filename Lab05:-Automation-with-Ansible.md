@@ -61,7 +61,32 @@ Below shows the ansible version, indicating a successful installation!
 
 ---------PIC---------------------------
 
+Next, I created a /etc/sudoers.d/sys265 on all of my Linux systems (ansible1, ansible2, controller):
 
+--------------PIC--------------------
+
+> this line allows the deployer sudo user to elevate without using a password!
+
+As the deployer on controller, I created an RSA keypair WITH a passphrase protected private key.
+
+-----------PIC----------------------
+
+After this, I added deployer@controller's public key to the deployer accounts on ansible1 and ansible2 via `ssh-copy-id`.
+
+----------------PIC-------------------
+
+> ssh-agent allows for me to decrypt my private key (for 4 hours in this case) so that I only have to type my passphrase once every four hours. The eval command will test to see if ssh-agent is running, and if it isn't, it will run it!
+
+I am now able to demonstrate passwordless ssh with rsa authentication to both ansible1 and ansible2 from the controller!
+
+-------------------PIC-------------------
+
+## First Run
+I first set up a directory and inventory file on controller. 
+
+------------------PIC--------------------
+
+> it is assumed that ansible1 and ansible2 resolve via DNS!
 
 **This concludes my work for this lab!**
 
