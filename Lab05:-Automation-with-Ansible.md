@@ -130,15 +130,14 @@ Next, I created a /etc/sudoers.d/sys265 on all of my Linux systems (ansible1, an
 
 As the deployer on controller, I created an RSA keypair WITH a passphrase protected private key.
 
-* Generate the key:
-
 `ssh-keygen`
-
-* 
 
 -----------PIC----------------------
 
 After this, I added deployer@controller's public key to the deployer accounts on ansible1 and ansible2 via `ssh-copy-id`.
+
+`ssh-copy-id -i ~/.ssh/id_ed25519 laura@ansible01-laura`<br>
+`ssh-copy-id -i ~/.ssh/id_ed25519 laura@ansible02-laura`
 
 ----------------PIC-------------------
 
