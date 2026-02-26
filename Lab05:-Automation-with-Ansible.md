@@ -71,6 +71,14 @@ I configured networking for my three new VMs with the IP configurations in the t
 
 <img width="322" height="256" alt="image" src="https://github.com/user-attachments/assets/41a271bd-d628-4fcd-b963-18cab681f35b" />
 
+## ansible1/ansible2
+
+### nmtui
+
+<img width="457" height="140" alt="image" src="https://github.com/user-attachments/assets/4285656a-ffa8-482c-9fbf-7e204e6e7d0c" />
+
+<img width="337" height="176" alt="image" src="https://github.com/user-attachments/assets/7fee9ea4-ee6a-4ab8-aedf-21d7b81ea7a2" />
+
 
 
 
