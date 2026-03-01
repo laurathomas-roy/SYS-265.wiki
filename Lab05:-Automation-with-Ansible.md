@@ -158,6 +158,55 @@ I first set up a directory and inventory file on controller.
 
 I ran some ad-hoc operating system commands:
 
+<img width="866" height="216" alt="image" src="https://github.com/user-attachments/assets/4a42fb88-a71c-454e-a1f8-b700d57db30d" />
+
+I then updated my inventory to categorize my ansible02 host by type (webmin):
+
+<img width="830" height="328" alt="image" src="https://github.com/user-attachments/assets/55b08ee9-a547-42d6-9ab9-e1c212f46ccb" />
+
+## webmin Playbook Installation
+Ansible Galaxy is similar to Docker Hub, but instead contains Ansible scripts. I used a simple script to install an administration tool on a Rocky server:
+
+<img width="867" height="285" alt="image" src="https://github.com/user-attachments/assets/8d9dfce3-2024-4a37-9c97-c5476a048ac8" />
+
+I previously configured the inventory so ansible02 was in the webmin group. I created a playbook called webmin.yml within the roles directory:
+
+----------gtjiovjeov================-
+
+I then ran executed the playbook:
+
+<img width="894" height="787" alt="image" src="https://github.com/user-attachments/assets/2fab0295-721b-4f25-9237-55926d0682bc" />
+
+<img width="1242" height="56" alt="image" src="https://github.com/user-attachments/assets/7882bb63-a6e7-4abc-910f-11204b932ec1" />
+
+## Login to webmin as root@ansible02
+After the successful playbook execution, I logged into webmin as root@ansible02!
+
+`https://ansible02-laura.laura.local:10000`
+
+<img width="927" height="645" alt="image" src="https://github.com/user-attachments/assets/c049baa3-5958-434c-aa93-d3b70b5cd191" />
+
+I can now see webmin's interface!
+
+<img width="1343" height="731" alt="image" src="https://github.com/user-attachments/assets/c31ca441-8b80-421f-8ca0-d1f5fca5351c" />
+
+## Ansible Galaxy
+I navigated to `galaxy.ansible.com` and looked around for some roles built for my OS family. I chose `https://galaxy.ansible.com/ui/standalone/roles/geerlingguy/apache/`!
+
+I changed my inventory.txt file to include ansible01 with the `apache` role.
+
+<img width="303" height="138" alt="image" src="https://github.com/user-attachments/assets/4aa55ce8-e965-4897-9300-eafe8fe87b1c" />
+
+I then installed the role!
+
+<img width="774" height="119" alt="image" src="https://github.com/user-attachments/assets/5ed7edcc-6b27-433c-b333-0785d99b3cc2" />
+
+Lastly, I created a roles/apache.yml file:
+
+<img width="380" height="395" alt="image" src="https://github.com/user-attachments/assets/2eddf3eb-71a6-4cd9-a077-29dab6e8307a" />
+
+And deploy!
+
 
 
 **This concludes my work for this lab!**
