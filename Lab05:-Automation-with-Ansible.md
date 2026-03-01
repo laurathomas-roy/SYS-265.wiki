@@ -1,6 +1,6 @@
 # Automation with Ansible
 
-In this lab, we 
+In this lab, we played around with ansible and learned how to efficiently utilize playbooks for installations and management of a few of our VMs!
 
 ## IP Addresses
 
