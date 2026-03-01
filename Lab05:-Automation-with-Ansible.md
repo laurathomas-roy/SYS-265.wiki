@@ -130,29 +130,35 @@ Next, I created a /etc/sudoers.d/sys265 on all of my Linux systems (ansible1, an
 
 As the deployer on controller, I created an RSA keypair WITH a passphrase protected private key.
 
-`ssh-keygen`
+`ssh-keygen -t rsa -C SYS265`
 
------------PIC----------------------
+<img width="714" height="347" alt="image" src="https://github.com/user-attachments/assets/da3d5474-16bc-4807-97b3-459e6f3898be" />
 
 After this, I added deployer@controller's public key to the deployer accounts on ansible1 and ansible2 via `ssh-copy-id`.
 
-`ssh-copy-id -i ~/.ssh/id_ed25519 laura@ansible01-laura`<br>
-`ssh-copy-id -i ~/.ssh/id_ed25519 laura@ansible02-laura`
+`ssh-copy-id deployer@ansible01-laura`<br>
+`ssh-copy-id deployer@ansible02-laura`
 
-----------------PIC-------------------
+<img width="864" height="497" alt="image" src="https://github.com/user-attachments/assets/6790a025-c6d4-4e74-868a-1b6a802a5471" />
+
+> same done with ansible02!
 
 > ssh-agent allows for me to decrypt my private key (for 4 hours in this case) so that I only have to type my passphrase once every four hours. The eval command will test to see if ssh-agent is running, and if it isn't, it will run it!
 
 I am now able to demonstrate passwordless ssh with rsa authentication to both ansible1 and ansible2 from the controller!
 
--------------------PIC-------------------
+<img width="576" height="414" alt="image" src="https://github.com/user-attachments/assets/1f0139f8-3bb1-4e79-9b8c-b0dcce91bc29" />
 
 ## First Run
 I first set up a directory and inventory file on controller. 
 
-------------------PIC--------------------
+<img width="806" height="560" alt="image" src="https://github.com/user-attachments/assets/a9a7cd79-9962-49cc-8b8e-a92a4ba574b7" />
 
 > it is assumed that ansible1 and ansible2 resolve via DNS!
+
+I ran some ad-hoc operating system commands:
+
+
 
 **This concludes my work for this lab!**
 
