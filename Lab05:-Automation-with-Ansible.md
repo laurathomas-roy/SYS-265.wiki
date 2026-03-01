@@ -191,7 +191,7 @@ I can now see webmin's interface!
 <img width="1343" height="731" alt="image" src="https://github.com/user-attachments/assets/c31ca441-8b80-421f-8ca0-d1f5fca5351c" />
 
 ## Ansible Galaxy
-I navigated to `galaxy.ansible.com` and looked around for some roles built for my OS family. I chose `https://galaxy.ansible.com/ui/standalone/roles/geerlingguy/apache/`!
+I navigated to `galaxy.ansible.com` and looked around for some roles built for my OS family. I chose `https://galaxy.ansible.com/ui/standalone/roles/allanroque/deploy_apache_server/`!
 
 I changed my inventory.txt file to include ansible01 with the `apache` role.
 
@@ -203,13 +203,45 @@ I then installed the role!
 
 Lastly, I created a roles/apache.yml file:
 
-<img width="380" height="395" alt="image" src="https://github.com/user-attachments/assets/2eddf3eb-71a6-4cd9-a077-29dab6e8307a" />
+<img width="266" height="213" alt="image" src="https://github.com/user-attachments/assets/8ee98de7-3f3a-4630-bf25-09e51bf94aac" />
 
 And deploy!
+
+<img width="1250" height="869" alt="image" src="https://github.com/user-attachments/assets/94d479d3-44e9-44c8-be7b-0a1531071fb9" />
+
+Navigating to `http://ansible01-laura.laura.local:80`.....
+
+<img width="941" height="673" alt="image" src="https://github.com/user-attachments/assets/37a37b11-ecd8-48f8-b36a-306c454c901f" />
+
+## Windows Automation
+> Microsoft began using SSH services in Spring of 2021. Installing can be funky, but there are two usual options: the Windows Update service needs to be automatically enabled and host restarted, or I need to navigate through OpenSSH's Github to select and install the correct .msi installer file, bypassing Windows Update Services enablement!
+
+### Make sure OpenSSH is running on mgmt01
+I navigated to Services to check if I had OpenSSH installed and running. I however did not have it installed, so I ran the following commands:
+
+<img width="806" height="557" alt="image" src="https://github.com/user-attachments/assets/bd1b59fa-93d0-47d1-8312-a8b18663d1ed" />
+
+From controller, I started an ssh session into mgmt01:
+
+<img width="721" height="182" alt="image" src="https://github.com/user-attachments/assets/bc16fb6d-bb38-4101-8af2-9122a0661936" />
+
+I updated my inventory file to add a new group called windows with mgmt01-laura as the host in the group. I also included the variables associated with the group with [windows:vars]:
+
+<img width="441" height="197" alt="image" src="https://github.com/user-attachments/assets/2e6c9e92-90fc-48b2-830c-8e9a0c46abbe" />
+
+I had to create a config file to ignore unknown hosts to allow the command to run (ansible.cfg):
+
+<img width="232" height="73" alt="image" src="https://github.com/user-attachments/assets/062656ab-94b7-4b07-b1ad-ad908c5a4bde" />
+
+Below shows a successful win_ping from controller to mgmt01!
+
+<img width="1031" height="125" alt="image" src="https://github.com/user-attachments/assets/149b327c-47b2-40bb-926f-3939888b6774" />
+
+Now, to add wks01 under the windows category as well!
 
 
 
 **This concludes my work for this lab!**
 
 # Important Notes/Troubleshooting
-* 
+* my apache deployment wasn't working until I allowed port 443 as well. annoying!
