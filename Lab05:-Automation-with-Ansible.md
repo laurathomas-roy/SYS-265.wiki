@@ -237,11 +237,31 @@ Below shows a successful win_ping from controller to mgmt01!
 
 <img width="1031" height="125" alt="image" src="https://github.com/user-attachments/assets/149b327c-47b2-40bb-926f-3939888b6774" />
 
-Now, to add wks01 under the windows category as well!
+Now, to add wks01 under the windows category as well! I repeated the same OpenSSH installation commands and tested pings:
 
+-----------PIC_-------------------------------
 
+## Software Deployment via win_chocolatey
+I constructed a new playbook within the roles directory called `windows_software.yml`. This playbook uses built-in ansible functionalities. The implemented tasks utilize `win_chocolatey`, which is a package manager for Windows, similar to apt-get or yum!
+
+<img width="307" height="205" alt="image" src="https://github.com/user-attachments/assets/0d7c3b9d-581f-4089-b59b-2ca2a0b4559b" />
+
+I ran the playbook via `ansible-playbook -i inventory.txt roles/windows_software.yml -u laura.thomas-roy-adm@laura.local --ask-pass`:
+
+<img width="1160" height="281" alt="image" src="https://github.com/user-attachments/assets/883c0b5c-6e9a-4d14-b581-8b08d16d3c94" />
+
+> in my screenshot above, wks01 was not included because it took like 30 minutes for OpenSSH to install!!!!!
+
+I added the Notepad++ for windows package to wks01 and mgmt01 through the same playbook and reran it:
+
+<img width="310" height="221" alt="image" src="https://github.com/user-attachments/assets/bc8287e6-aca9-4478-ad06-0506bd092c73" />
+
+I am able to see all of my installations!!
+
+<img width="645" height="231" alt="image" src="https://github.com/user-attachments/assets/0c81b57f-82f7-4a9c-9569-3f292e29e58a" />
 
 **This concludes my work for this lab!**
 
 # Important Notes/Troubleshooting
 * my apache deployment wasn't working until I allowed port 443 as well. annoying!
+* OpenSSH is not working on wks01-laura. It took FOREVER to install (30+ mins) and will still not work for any ssh connectivity. Will try to figure out asap.
