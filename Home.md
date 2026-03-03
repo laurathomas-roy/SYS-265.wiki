@@ -28,3 +28,10 @@ Welcome to the SYS-265 wiki!
 ## Module 05: Automation
 ### LABS
 * [[Lab05: Automation with Ansible]]
+
+## Module 06: Group Policy
+### LABS
+* [[Lab06: AD-GPO]]
+
+## Module 07: AI with DevOps
+* [[Lab07: AI with DevOps]]
