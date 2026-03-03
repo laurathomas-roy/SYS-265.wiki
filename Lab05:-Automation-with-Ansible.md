@@ -264,4 +264,4 @@ I am able to see all of my installations!!
 
 # Important Notes/Troubleshooting
 * my apache deployment wasn't working until I allowed port 443 as well. annoying!
-* OpenSSH is not working on wks01-laura. It took FOREVER to install (30+ mins) and will still not work for any ssh connectivity. Will try to figure out asap.
+* OpenSSH is not working on wks01-laura. It took FOREVER to install (30+ mins) and did not work for any SSH connectivity. I solved this by changing the OpenSSH inbound firewall rule from Private to Domain.
