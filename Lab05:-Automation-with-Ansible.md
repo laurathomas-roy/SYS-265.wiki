@@ -239,7 +239,7 @@ Below shows a successful win_ping from controller to mgmt01!
 
 Now, to add wks01 under the windows category as well! I repeated the same OpenSSH installation commands and tested pings:
 
------------PIC_-------------------------------
+<img width="864" height="235" alt="image" src="https://github.com/user-attachments/assets/7be945d2-f7eb-4673-8250-d76a0bc78d97" />
 
 ## Software Deployment via win_chocolatey
 I constructed a new playbook within the roles directory called `windows_software.yml`. This playbook uses built-in ansible functionalities. The implemented tasks utilize `win_chocolatey`, which is a package manager for Windows, similar to apt-get or yum!
