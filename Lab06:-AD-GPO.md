@@ -44,7 +44,19 @@ Below shows my PowerShell commands:
 ----------PIC-------------
 
 ### Deploying Software via GPO
-A popular GPO feature is deploying 
+A popular GPO feature is deploying software across an AD domain. On mgmt01, I installed the current PuTTY x64-bit Windows Installer Package:
+
+----------PIC--------------
+
+Next, I created a Share on mgmt01 named "Software" and placed PuTTY's .msi in it, so users and computers (via GPO) can access/install it shortly:
+
+-----------PIC-------------
+
+> I referenced THIS LAB from SYS-255 for creating and testing shares!
+
+I can now see that my regular named user accounts on wks01 has the Share on mgmt, showing PuTTY's .msi in it:
+
+----------PIC--------------
 
 
 **This concludes my work for this lab!**
