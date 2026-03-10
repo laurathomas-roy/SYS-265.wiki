@@ -25,7 +25,7 @@ In this lab, we deployed GPO and set up an application!
 ### Prepare an OU, user, and workstation
 Prior to configuring a GPO within AD, we created a "Test OU" to deploy a software package. I navigated to AD Users and Computers:
 
------------PIC------------
+<img width="649" height="240" alt="image" src="https://github.com/user-attachments/assets/16c0704f-bdd5-4de6-8c3e-4611d1dc7d50" />
 
 Next, I used PowerShell on mgmt01 to create another OU called "Software Deploy":
 
