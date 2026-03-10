@@ -23,7 +23,23 @@ In this lab, we deployed GPO and set up an application!
 
 # Lab Procedure
 ### Prepare an OU, user, and workstation
-Prior to configuring a GPO within AD, we created a "Test OU"
+Prior to configuring a GPO within AD, we created a "Test OU" to deploy a software package. I navigated to AD Users and Computers:
+
+-----------PIC------------
+
+Next, I used PowerShell on mgmt01 to create another OU called "Software Deploy":
+
+-----------PIC--------------
+
+I then moved wks01 and my regular named accounts into it, deleting the Test OU:
+
+-----------PIC-------------
+
+My GUI now looks like this:
+
+-----------PIC-------------
+
+
 
 **This concludes my work for this lab!**
 
