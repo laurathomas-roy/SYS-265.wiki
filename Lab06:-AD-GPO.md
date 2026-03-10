@@ -58,6 +58,27 @@ I can now see that my regular named user accounts on wks01 has the Share on mgmt
 
 ----------PIC--------------
 
+Via the Group Policy Management feature on mgmt (INSTALL????), I created a new GPO called "Deploy SW" within the Software Deploy OU:
+
+------------PIC------------
+
+I then edited the new GPO by creating a new Software installation, assigning PuTTY's .msi package to deploy.
+
+----------PIC--------------
+
+The completed assigned package looks like this:
+
+----------PIC-------------
+
+With the new GPO setting, I ran `gpupdate /force` on wks01, and then allowed the restart when prompted.
+
+-----------PIC------------
+
+I logged back into wks01 under my regular named account, and I can see that my GPO installed PuTTY!!
+
+----------PIC------------
+
+
 
 **This concludes my work for this lab!**
 
