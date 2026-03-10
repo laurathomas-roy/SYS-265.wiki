@@ -39,6 +39,12 @@ My GUI now looks like this:
 
 -----------PIC-------------
 
+Below shows my PowerShell commands:
+
+----------PIC-------------
+
+### Deploying Software via GPO
+A popular GPO feature is deploying 
 
 
 **This concludes my work for this lab!**
