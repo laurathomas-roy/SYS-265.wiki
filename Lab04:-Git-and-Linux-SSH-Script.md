@@ -85,7 +85,7 @@ The repo on docker01 is now out of sync with the online version due to mgmt01. T
 Time to install git on web01 and organize the local repo!
 
 `sudo dnf install git`<br>
-`git clone https://github.com/laurathomas-roy/SYS-265'<br>
+`git clone https://github.com/laurathomas-roy/SYS-265`<br>
 (in SYS-265) `mkdir -p linux/{public-keys,rocky}`<br>
 `sudo vi linux/rocky/secure-ssh.sh` (add in comments for now)<br>
 `sudo chmod +x linux/rocky/secure-ssh.sh`<br>
