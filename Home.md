@@ -35,3 +35,6 @@ Welcome to the SYS-265 wiki!
 
 ## Module 07: AI with DevOps
 * [[Lab07: AI with DevOps]]
+
+## Module 08: Certs
+* [[Lab08: Certs]]
