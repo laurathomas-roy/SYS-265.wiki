@@ -31,9 +31,9 @@ To begin, I submitted the prompt to Perplexity to generate me ansible groupings 
 <img width="1272" height="654" alt="image" src="https://github.com/user-attachments/assets/4ff6f3ab-0434-4630-9da1-e13e2e56e162" />
 
 
-winrm quickconfig -q
-winrm set winrm/config/service '@{AllowUnencrypted="true"}'
-winrm set winrm/config/service/auth '@{Basic="true"}'
+    winrm quickconfig -q
+    winrm set winrm/config/service '@{AllowUnencrypted="true"}'
+    winrm set winrm/config/service/auth '@{Basic="true"}'
 
 
 
