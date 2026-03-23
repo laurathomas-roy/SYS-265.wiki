@@ -1,6 +1,6 @@
-# Certs
+# Certificates and Certificate Authorities
 
-In this lab, we 
+In this lab, we created root and sub CAs, created custom cert templates, and deployed them for auto enrollment via GPO!
 
 ## IP Addresses
 
@@ -18,11 +18,13 @@ In this lab, we
 | Default Gateway (wks, ad, mgmt) | 10.0.5.2/24    |
 
 
-# Important Commands
-* ****
+# Reading
+* **[Pro Active Directory Certificate Services](https://library.champlain.edu/record=b2352851)** (chp 13-17)
+* **[Mastering Windows Server 2022](https://library.champlain.edu/record=b2419839)** (chp 06)
 
 # Lab Procedure
-
+## Preparation
+CAs are paramount in creating the "web of trust" we use daily. We are going to create 2 CAs and deploy a custom certificate template for user auto enrollment via GPO!
 
 **This concludes my work for this lab!**
 
