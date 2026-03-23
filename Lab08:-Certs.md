@@ -26,6 +26,26 @@ In this lab, we created root and sub CAs, created custom cert templates, and dep
 ## Preparation
 CAs are paramount in creating the "web of trust" we use daily. We are going to create 2 CAs and deploy a custom certificate template for user auto enrollment via GPO!
 
+## Installing a CA
+I first navigated to "Add Roles and Features" on Server Manager. From there, I selected ad01 as my target, selecting the role as CA.
+
+<img width="899" height="433" alt="image" src="https://github.com/user-attachments/assets/b92fc1ee-3535-461d-ab84-1a25ab091c58" />
+
+I also included **Certification Authority Web Enrollment**, as per the reading suggested.
+
+<img width="698" height="329" alt="image" src="https://github.com/user-attachments/assets/23b14abc-abee-4bb9-85bd-d19d4c175c38" />
+
+After installing, 
+
+## Installing a Subordinate CA
+
+
+## Configuring Certs
+
+
+## Windows Admin Center
+
+
 **This concludes my work for this lab!**
 
 # Important Notes/Troubleshooting
