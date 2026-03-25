@@ -67,17 +67,95 @@ In the Certificate Details, I selected 'copy to file' and exported the cert file
 
 <img width="643" height="390" alt="{3D7CD589-C84B-47BB-A10C-CBDB67BB2C2A}" src="https://github.com/user-attachments/assets/da4d8b5d-45dd-4fa5-8658-2e1a136b48a5" />
 
-
 ## Installing a Subordinate CA
+On mgmt01, I am going to create a Sub-CA, which is lower in hierarchy than the Root CA. I will use this actually issue certs (Root CAs are used to create Sub-CAs). This process starts similarly from the Root CA process, adding the AD CS role and selecting the CA and CA Web Enrollment Services. Next, configure AD CS:
 
+    -adm account
+    CA and CA Web Enrollment Role Services
+    Enterprise CA
+    Sub-CA
+    New private key: SHA512, 4096-bit length
+    Create a Cert Request to Root CA
+
+<img width="591" height="454" alt="image" src="https://github.com/user-attachments/assets/7fb351a6-8db8-4bc5-b97a-4421f243ea02" />
+
+<img width="1022" height="592" alt="image" src="https://github.com/user-attachments/assets/eab641b5-cf26-4fc0-9495-ec72a42876f9" />
 
 ## Configuring Certs
+On the Sub-CA, I am going to create a custom cert from a template to set it up for auto enrollment. I began by opening its CA console and right-clicking Cert Templates to manage them:
 
+<img width="655" height="431" alt="image" src="https://github.com/user-attachments/assets/47078e03-2f12-4920-8019-fb10f6f83d59" />
+
+I then modified the User Template and named the copy "Champ Lab User." 
+
+<img width="457" height="414" alt="image" src="https://github.com/user-attachments/assets/9fea2045-f323-450b-b062-8887db7dfdf3" />
+
+Next, I edited the extensions to add the extension for Smart Card Logon:
+
+<img width="536" height="369" alt="image" src="https://github.com/user-attachments/assets/c5fc7fa6-db99-4371-afdf-f873b9bd4ca7" />
+
+I removed the email references from the Subject Name:
+
+<img width="498" height="539" alt="image" src="https://github.com/user-attachments/assets/9750614e-6b75-4974-b4f8-64d4f1c339b0" />
+
+Lastly, allow Authenticated Users Read/Enroll/Autoenroll permissions:
+
+<img width="501" height="507" alt="image" src="https://github.com/user-attachments/assets/fe7db480-4bc9-4ca5-acd5-3493f83026bf" />
+
+Back on the Sub-CA, I right clicked `Certificate Templates -> New -> Certificate Template to Issue` to issue the new Cert Template:
+
+<img width="778" height="493" alt="image" src="https://github.com/user-attachments/assets/3de19875-1a3f-4902-b32f-469d1f099759" />
+
+It's there now!
+
+<img width="599" height="332" alt="image" src="https://github.com/user-attachments/assets/1a3ef74e-7a0d-4051-9693-0abc68c2fe10" />
+
+### Group Policy
+
+Now, time to create a new Group Policy named "Champ Lab Users" at Domain level. I edited it, navigating to `user -> policies -> windows settings -> security settings -> public key policies` to enable client auto enrollment, selecting every setting:
+
+<img width="837" height="742" alt="image" src="https://github.com/user-attachments/assets/fd83d7b5-93fe-4790-979f-7a0d01b5ae5f" />
+
+Now to test: I logged onto wks01 and ran PowerShell as Admin. I triggered the GPO updates using `gpupdate /force` and printed the applied GPOs using `gpresult /r`:
+
+<img width="691" height="274" alt="image" src="https://github.com/user-attachments/assets/a9c15b9e-d414-4a63-b77e-148417d8aac6" />
+
+Lastly, I found the newly auto-enrolled cert by adding the Certificate Snap-in via Microsoft Management Console (mmc):
+
+<img width="1095" height="529" alt="image" src="https://github.com/user-attachments/assets/a3da78c2-656c-4023-a8c3-4cb5616054e1" />
 
 ## Windows Admin Center
+Besides the Server Management Console, there is another alternative tool allowing host management, although this one relies upon web services (allows for greater flexibility)!
 
+I first Downloaded Windows Admin Center 2019 Evaluation:
+
+https://microsoft.com/en-us/evalcenter/download-windows-admin-center
+
+> i had to install 2025... ugh
+
+I installed WAC via Express setup, generating a self-signed cert and disabling updates. Upon finishing, I opened the page and logged in via my -adm account.
+
+<img width="558" height="507" alt="image" src="https://github.com/user-attachments/assets/b644c6d3-7242-49e5-8be6-78aa76580717" />
+
+> note: the username should be `LAURA\laura.thomas-roy-adm` for proper login
+
+I added ad01 and wks01:
+
+<img width="1209" height="379" alt="image" src="https://github.com/user-attachments/assets/c0d2da0a-ee6c-462d-942e-fc084a3bf107" />
+
+I then installed AD+DNS extensions (in settings):
+
+<img width="1125" height="476" alt="image" src="https://github.com/user-attachments/assets/3530eac3-e693-4ffe-921a-444a954222de" />
+
+Lastly, I uninstalled Azure and Cluster extensions!
+
+<img width="593" height="333" alt="image" src="https://github.com/user-attachments/assets/9d8ee051-5d77-42aa-9512-8b0539b920d5" />
+
+I can now see my three hosts!
+
+<img width="903" height="422" alt="image" src="https://github.com/user-attachments/assets/83b19a47-6ff3-41b7-9a40-931ecbe31cf2" />
 
 **This concludes my work for this lab!**
 
 # Important Notes/Troubleshooting
-* 
+* Not too hard, I just don't like Windows anymore after the Devops lab (I've been slowly hating it more and more every day). No notes! Cool to learn more about AD GPO and CAs!
